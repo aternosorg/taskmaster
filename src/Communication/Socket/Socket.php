@@ -150,7 +150,6 @@ class Socket implements SocketInterface, SelectableSocketInterface
      */
     public function waitForNewData(int $microseconds): void
     {
-        $read = [$this->socket];
-        stream_select($read, $write, $except, 0, $microseconds);
+        StreamSelect::waitForNewData([$this->socket], $microseconds);
     }
 }

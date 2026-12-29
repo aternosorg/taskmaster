@@ -5,6 +5,7 @@ namespace Aternos\Taskmaster;
 use Aternos\Taskmaster\Communication\Promise\TaskPromise;
 use Aternos\Taskmaster\Communication\Socket\SelectableSocketInterface;
 use Aternos\Taskmaster\Communication\Socket\SocketInterface;
+use Aternos\Taskmaster\Communication\Socket\StreamSelect;
 use Aternos\Taskmaster\Environment\Fork\ForkWorker;
 use Aternos\Taskmaster\Environment\Process\ProcessWorker;
 use Aternos\Taskmaster\Environment\Sync\SyncWorker;
@@ -288,7 +289,7 @@ class Taskmaster
             usleep($time);
             return;
         }
-        stream_select($streams, $write, $except, 0, $time);
+        StreamSelect::waitForNewData($streams, $time);
     }
 
     /**
