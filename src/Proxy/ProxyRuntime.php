@@ -12,6 +12,7 @@ use Aternos\Taskmaster\Communication\Socket\Exception\SocketReadException;
 use Aternos\Taskmaster\Communication\Socket\Exception\SocketWriteException;
 use Aternos\Taskmaster\Communication\Socket\SelectableSocketInterface;
 use Aternos\Taskmaster\Communication\Socket\SocketCommunicatorTrait;
+use Aternos\Taskmaster\Communication\Socket\StreamSelect;
 use Aternos\Taskmaster\Communication\StdStreams;
 use Aternos\Taskmaster\Runtime\AsyncRuntimeInterface;
 use Aternos\Taskmaster\Taskmaster;
@@ -120,8 +121,7 @@ class ProxyRuntime implements AsyncRuntimeInterface
             usleep(Taskmaster::SOCKET_WAIT_TIME);
             return;
         }
-        stream_select($streams, $write, $except, 0, Taskmaster::SOCKET_WAIT_TIME);
-
+        StreamSelect::waitForNewData($streams, Taskmaster::SOCKET_WAIT_TIME);
     }
 
     /**
